@@ -16,6 +16,9 @@ def find_entry():
 def deliver():
     with open(find_entry(), "r", encoding="utf-8") as handle:
         line = handle.read()
+    if not line.strip():
+        print("entry.txt is empty, nothing to deliver", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or DEFAULT_OUT
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, ENTRY_NAME), "w", encoding="utf-8") as handle:
